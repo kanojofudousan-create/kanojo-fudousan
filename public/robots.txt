@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kanojo-fudousan.netlify.app/sitemap.xml

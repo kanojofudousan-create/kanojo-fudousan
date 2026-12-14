@@ -26,6 +26,14 @@ def card(p):
 def between(s, start, end, new):
     a = s.index(start) + len(start); b = s.index(end); return s[:a] + '\n' + new + '\n' + s[b:]
 
+BASE = 'https://kanojo-fudousan.netlify.app'
+
+def write_sitemap(posts):
+    urls = [BASE + '/', BASE + '/blog/', BASE + '/privacy.html'] + [f"{BASE}/blog/{p['slug']}.html" for p in posts]
+    body = '\n'.join(f'  <url><loc>{u}</loc></url>' for u in urls)
+    open(P('public', 'sitemap.xml'), 'w', encoding='utf-8').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + '\n</urlset>\n')
+
 def main(path):
     post = json.load(open(path, encoding='utf-8'))
     posts = [p for p in json.load(open(P('posts.json'), encoding='utf-8')) if p['slug'] != post['slug']]
@@ -47,6 +55,7 @@ def main(path):
     latest = '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px">' + '\n'.join(card(p) for p in posts[:3]) + '</div>'
     i = between(i, '<!-- LATEST-POSTS:START -->', '<!-- LATEST-POSTS:END -->', latest)
     open(P('public', 'index.html'), 'w', encoding='utf-8').write(i)
+    write_sitemap(posts)
     print('added', post['slug'], 'total', len(posts))
 
 if __name__ == '__main__':
