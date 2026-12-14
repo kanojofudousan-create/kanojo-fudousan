@@ -13,3 +13,6 @@
 - お客様が特定できる情報（名前・詳しい住所・事情）は書かない。
 - お問い合わせは Netlify Forms（form name="contact"）。通知先は kanojo.fudousan@gmail.com（Netlifyの管理画面で設定）。
 - 色：メイン #C2405A／見出し #99445B／背景 #FFF8F3／淡いピンク #FFE9DD。見出し Shippori Mincho、本文 Zen Maru Gothic。
+
+## フォームの状態
+- 2026-12-14：Netlify の Form detection をオンにした。フォーム名は contact。
